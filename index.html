@@ -96,7 +96,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 </head>
 <body>
 <div class="top">
-  <div class="hd"><h1 id="ttl">Dispatch</h1><span class="mu" id="upd"></span><button class="rf" id="cfg">⚙</button><button class="rf" id="rf">↻</button></div>
+  <div class="hd"><h1 id="ttl">Dispatch</h1><span class="mu" id="upd"></span><button class="rf" id="rf">↻</button></div>
   <div class="tabs"><button class="tab on" data-t="d">Dispatch</button><button class="tab" data-t="p">Фото</button><button class="tab" data-t="s">Пересменки</button><button class="tab" data-t="a">ASAP</button></div>
   <div class="srch" id="srch"><div class="sb"><input id="q" type="search" placeholder="Имя или № работы" autocomplete="off" enterkeyhint="search"><b id="qx">✕</b></div><span id="flt" style="display:flex;gap:6px"></span></div>
 </div>
@@ -106,7 +106,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="pn" id="pn"></div></div>
 <script>
-var BUILD='2026-11-30c';
+var BUILD='2026-11-30d';
 var tg=window.Telegram&&Telegram.WebApp;function isLight(){var sysDark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var tgDark=tg&&tg.colorScheme=='dark';return!(sysDark||tgDark)}var LIGHT=isLight();
 if(tg){tg.ready();tg.expand()}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){}}
@@ -118,9 +118,7 @@ if(!/^[dpsa]$/.test(TAB))TAB='d';
 var SN={cannot_secure:'Cannot Secure',secured:'Secured',crew_arrived:'Crew Arrived',on_location:'On Location',en_route:'En Route',assigned:'Assigned',pending:'Pending',review:'Review',finished:'Finished',cancelled:'Cancelled',unconfirmed_cancel:'Unconfirmed Cancel',cancelled_billable:'Cancelled Billable'};
 var SC={cannot_secure:'sc',secured:'ss',crew_arrived:'ss',on_location:'ss',en_route:'se',assigned:'sa',pending:'sa'};
 function $(i){return document.getElementById(i)}
-var FONTS=[['system','Системный','как в Telegram'],['Inter','Inter','самый читаемый'],['Manrope','Manrope','округлый, современный'],['Onest','Onest','мягкий, для кириллицы'],['Golos Text','Golos','строгий, госуслуги'],['Rubik','Rubik','дружелюбный, круглый']];
-var THEMES=[['auto','Авто','тёмный Telegram или телефон — чёрное стекло, иначе белое'],['gd','Стекло чёрное',''],['gl','Стекло светлое',''],['graphite','Графит','спокойный тёмный']];
-var CFG={theme:'auto',font:'Manrope'};try{CFG=Object.assign(CFG,JSON.parse(ls('cc_cfg')||'{}'))}catch(x){}
+var CFG={theme:'auto',font:'Manrope'};
 function loadFont(f){if(f=='system'||document.getElementById('gf_'+f))return;var l=document.createElement('link');l.id='gf_'+f;l.rel='stylesheet';
   l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f)+':wght@400;500;600;700&display=swap';document.head.appendChild(l)}
 function applyCfg(){var t=CFG.theme=='auto'?(LIGHT?'gl':'gd'):CFG.theme,c=document.documentElement;
@@ -128,15 +126,6 @@ function applyCfg(){var t=CFG.theme=='auto'?(LIGHT?'gl':'gd'):CFG.theme,c=docume
   var bg=t=='gl'?'#f2f5f1':t=='gd'?'#13161c':(LIGHT?'#f3f4f6':'#14171c');try{tg.setHeaderColor(bg);tg.setBackgroundColor(bg)}catch(x){}
   if(CFG.font!='system')loadFont(CFG.font);
   document.body.style.fontFamily=(CFG.font=='system'?'':"'"+CFG.font+"',")+'-apple-system,system-ui,Roboto,sans-serif'}
-function saveCfg(){ls('cc_cfg',JSON.stringify(CFG));applyCfg();drawCfg();draw()}
-function drawCfg(){var h='<div class="hd" style="margin-bottom:12px"><h1>Вид</h1><button class="rf" data-close="1">✕</button></div><div class="lb">Тема</div>';
-  h+=THEMES.map(function(t){return'<button class="opt'+(CFG.theme==t[0]?' on':'')+'" data-th="'+t[0]+'"><div>'+t[1]+(t[2]?'<small>'+t[2]+'</small>':'')+'</div></button>'}).join('');
-  h+='<div class="lb" style="margin-top:14px">Шрифт</div>';
-  FONTS.forEach(function(f){if(f[0]!='system')loadFont(f[0])});
-  h+=FONTS.map(function(f){var ff=f[0]=='system'?'-apple-system,system-ui,sans-serif':"'"+f[0]+"',sans-serif";
-    return'<button class="opt'+(CFG.font==f[0]?' on':'')+'" data-fo="'+f[0]+'"><div style="font-family:'+ff+'"><span class="smp">Akhmat Dotdaev · 01:04:55</span><small>'+f[1]+' — '+f[2]+' · Работы на месте</small></div></button>'}).join('');
-  h+='<div class="mu" style="margin-top:14px;text-align:center">версия '+BUILD+'</div>';
-  $('pn').innerHTML=h}
 function sheet(on){$('sheet').style.display=on?'flex':'none';if(!on)CUR=null}
 
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -305,10 +294,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
   if(b.dataset.copy){try{navigator.clipboard.writeText(b.dataset.copy)}catch(x){}toast('Скопировано: '+b.dataset.copy,1800);haptic();return}
   if(b.id=='rf'){haptic('medium');b.textContent='…';call({a:'cmd',k:'refresh'}).catch(function(){});if(TAB=='a')loadFree(true);setTimeout(function(){load().then(function(){$('rf').textContent='↻'})},8000);return}
   if(b.id=='add')return addAsap();
-  if(b.id=='cfg'){CUR=null;drawCfg();sheet(true);haptic();return}
   if(b.dataset.close){sheet(false);return}
-  if(b.dataset.th){CFG.theme=b.dataset.th;haptic();saveCfg();return}
-  if(b.dataset.fo){CFG.font=b.dataset.fo;haptic();saveCfg();return}
 });
 $('q').addEventListener('input',function(){QS=this.value;$('qx').style.display=QS?'block':'none';draw()});
 $('q').addEventListener('keydown',function(ev){if(ev.key=='Enter')this.blur()});
