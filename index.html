@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>C.C. Dispatch</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#0e1621);--tx:var(--tg-theme-text-color,#f5f5f5);--hn:var(--tg-theme-hint-color,#708499);
+--card:var(--tg-theme-secondary-bg-color,#17212b);--ac:#2fbf71;--red:#f0524f;--yel:#e3a008;--blue:#5288c1}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:15px/1.35 -apple-system,system-ui,Roboto,sans-serif;padding-bottom:84px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 0}
+.hd{display:flex;align-items:center;gap:8px}.hd h1{font-size:19px;flex:1}.mu{color:var(--hn);font-size:12px}
+.rf{border:0;border-radius:12px;width:36px;height:36px;background:var(--card);color:var(--tx);font-size:17px}
+.tabs{display:flex;gap:6px;margin:10px 0 8px;background:var(--card);padding:4px;border-radius:14px}
+.tab{flex:1;border:0;border-radius:11px;padding:8px 4px;font-size:14px;font-weight:600;background:none;color:var(--hn)}
+.tab.on{background:var(--ac);color:#fff}
+.flt{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.ch{border:0;border-radius:16px;padding:6px 12px;font-size:13px;background:var(--card);color:var(--tx);white-space:nowrap}
+.ch.on{background:var(--ac);color:#fff}
+.wrap{padding:0 12px}
+.rw{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;margin-bottom:6px;background:var(--card)}
+.ic{width:32px;height:32px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.ic.p{background:#f08a3c}.ic.f{background:#3d7be0}
+.mid{flex:1;min-width:0}.mid div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm{font-weight:600}
+.rt{text-align:right;flex:none}.tm{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
+.g{color:var(--ac)}.y{color:var(--yel)}.r{color:var(--red)}
+.sc{box-shadow:inset 4px 0 0 var(--red)}.ss{box-shadow:inset 4px 0 0 var(--blue)}.sa{box-shadow:inset 4px 0 0 var(--yel)}.se{box-shadow:inset 4px 0 0 var(--ac)}
+.bar{height:6px;border-radius:3px;background:var(--bg);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}
+.big{padding:12px}.big .tm{font-size:24px}
+.lb{font-weight:700;font-size:12px;letter-spacing:.6px;color:var(--ac);margin:14px 0 6px}
+.chips .ch{margin:0 6px 6px 0}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--ac);color:#fff;margin-top:10px}
+.btn:disabled{opacity:.4}
+.empty{color:var(--hn);text-align:center;padding:40px 10px}
+.toast{position:fixed;left:12px;right:12px;bottom:16px;padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:0 4px 20px rgba(0,0,0,.35);display:none;white-space:pre-line}
+.warn{background:rgba(227,160,8,.15);color:var(--yel);border-radius:12px;padding:8px 10px;margin:0 12px 8px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="hd"><h1 id="ttl">Dispatch</h1><span class="mu" id="upd"></span><button class="rf" id="rf">↻</button></div>
+  <div class="tabs"><button class="tab on" data-t="d">Dispatch</button><button class="tab" data-t="p">📷 Фото</button><button class="tab" data-t="a">ASAP</button></div>
+  <div class="flt" id="flt"></div>
+</div>
+<div class="warn" id="warn"></div>
+<div class="wrap" id="main"><div class="empty">Загружаю…</div></div>
+<div class="toast" id="toast"></div>
+<script>
+var tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('bg_color')}catch(e){}}
+var Q=new URLSearchParams(location.search), API=Q.get('s')?'https://script.google.com/macros/s/'+Q.get('s')+'/exec':'';
+var S=null, TAB='d', F='all', SEL={p:{},r:{},t:'',g:'2'}, BUSY=0;
+var SN={cannot_secure:'Cannot Secure',secured:'Secured',crew_arrived:'Crew Arrived',on_location:'On Location',en_route:'En Route',assigned:'Assigned',pending:'Pending'};
+var SC={cannot_secure:'sc',secured:'ss',crew_arrived:'ss',on_location:'ss',en_route:'se',assigned:'sa',pending:'sa'};
+function $(i){return document.getElementById(i)}
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hms(x){var n=x<0;x=Math.abs(Math.round(x));var h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return(n?'−':'')+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2)}
+function when(s){var m=/\d{4}-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(s||'');if(!m)return'';var h=+m[3],ap=h<12?'AM':'PM';h=h%12||12;return m[1]+'/'+m[2]+' '+h+':'+m[4]+' '+ap}
+function nm(s){return String(s||'').replace(/\s*-\s*Y$/i,'')}
+function haptic(t){try{tg.HapticFeedback.impactOccurred(t||'light')}catch(x){}}
+function toast(t,ms){var d=$('toast');d.textContent=t;d.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(function(){d.style.display='none'},ms||3500)}
+function call(params){
+  if(!API)return Promise.reject(new Error('нет адреса скрипта (параметр s)'));
+  params.init=tg?tg.initData:'';var u=API+'?'+new URLSearchParams(params).toString();
+  return fetch(u).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'ошибка');return j});
+}
+function load(){return call({a:'state'}).then(function(j){S=j.state;draw()}).catch(function(x){$('main').innerHTML='<div class="empty">✗ '+e(x.message)+'</div>'})}
+function ago(){if(!S||!S.u)return'';var a=Math.round(Date.now()/1000-S.u);return a<60?'обновлено '+a+' с назад':'обновлено '+Math.round(a/60)+' мин назад'}
+function rows(){var r=(S&&S.rows)||[];if(F=='p')r=r.filter(function(x){return!/flag/i.test(x.type)});if(F=='f')r=r.filter(function(x){return/flag/i.test(x.type)});
+  if(F=='now')r=r.filter(function(x){return/secured|on_location|crew_arrived|cannot_secure/.test(x.status)});return r}
+function filters(){if(TAB!='d'){$('flt').innerHTML='';return}
+  var o=[['all','Все'],['now','На месте'],['p','Parking'],['f','Flagging']];
+  $('flt').innerHTML=o.map(function(x){return'<button class="ch'+(F==x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('');}
+function tclass(l){return l<0?'r':l<=1800?'y':'g'}
+function drawD(){var now=Date.now()/1000,r=rows();if(!r.length)return'<div class="empty">Пусто</div>';
+  return r.map(function(x){var ph='';if(x.photo_exp){var l=x.photo_exp-now;ph='<div class="tm '+tclass(l)+'" data-x="'+x.photo_exp+'">'+hms(l)+'</div>'}
+  var f=/flag/i.test(x.type);
+  return'<div class="rw '+(SC[x.status]||'')+'"><div class="ic '+(f?'f':'p')+'">'+(f?'⚑':'P')+'</div><div class="mid"><div class="nm">'+e(nm(x.worker)||'—')+' <span class="mu">'+e(x.id)+'</span></div>'+
+  '<div class="mu">'+e(SN[x.status]||x.status)+' · '+e(when(x.start))+'</div><div class="mu">'+e(x.address)+'</div></div><div class="rt">'+ph+(x.eta?'<div class="mu">'+x.eta+' min</div>':'')+'</div></div>'}).join('')}
+function drawP(){var now=Date.now()/1000,r=((S&&S.rows)||[]).filter(function(x){return x.photo_exp}).sort(function(a,b){return a.photo_exp-b.photo_exp});
+  if(!r.length)return'<div class="empty">Ни у кого не идёт фото</div>';
+  return r.map(function(x){var l=x.photo_exp-now,c=tclass(l),pc=l<0?100:Math.max(0,Math.min(100,l/7200*100));
+  return'<div class="rw big '+(SC[x.status]||'')+'" style="display:block"><div style="display:flex;align-items:center;gap:10px"><div class="mid"><div class="nm">'+e(nm(x.worker))+'</div><div class="mu">'+e(x.id)+' · '+e(x.address)+'</div></div>'+
+  '<div class="tm '+c+'" data-x="'+x.photo_exp+'">'+hms(l)+'</div></div><div class="bar"><i class="'+c+'" style="width:'+pc+'%;background:currentColor"></i></div></div>'}).join('')}
+function chip(k,v,t,on){return'<button class="ch'+(on?' on':'')+'" data-k="'+k+'" data-v="'+e(v)+'">'+e(t)+'</button>'}
+function drawA(){var a=(S&&S.asap)||{},h='<div class="lb">СЕЙЧАС В ASAP</div>';
+  if(a.err)h+='<div class="rw"><div class="mid r">'+e(a.err)+'</div></div>';
+  else if(!a.rows)h+='<div class="mu">Загружаю…</div>';
+  else if(!a.rows.length)h+='<div class="mu">Список пуст</div>';
+  else h+=a.rows.map(function(x){return'<div class="rw"><div class="mid"><div class="nm">'+e(x[0])+'</div></div><div class="mu">'+e(x[1])+' · '+e(x[2])+'</div></div>'}).join('');
+  var N=(S&&S.names)||[];h+='<div class="lb">КТО</div><div class="chips">'+N.map(function(n,i){return chip('p',i,nm(n),SEL.p[i])}).join('')+'</div>';
+  h+='<div class="lb">РЕГИОН</div><div class="chips">'+['ALL','BX','BK','QU','M','SI','WC'].map(function(r){return chip('r',r,r,SEL.r[r])}).join('')+'</div>';
+  h+='<div class="lb">ТИП</div><div class="chips">'+[['spotter','Spotter'],['flagger','Flagger'],['both','Both']].map(function(t){return chip('t',t[0],t[1],SEL.t==t[0])}).join('')+'</div>';
+  h+='<div class="lb">GRADE</div><div class="chips">'+[['1','Fair'],['2','Standard'],['3','Excellent']].map(function(g){return chip('g',g[0],g[1],SEL.g==g[0])}).join('')+'</div>';
+  var np=Object.keys(SEL.p).length,ok=np&&SEL.t&&Object.keys(SEL.r).length;
+  h+='<button class="btn" id="add"'+(ok&&!BUSY?'':' disabled')+'>'+(BUSY?'Добавляю…':'➕ Добавить в ASAP'+(np?' · '+np+' чел.':''))+'</button>';return h}
+function draw(){$('ttl').textContent=TAB=='d'?'Dispatch'+(S&&S.rows?' · '+rows().length:''):TAB=='p'?'Фото':'ASAP-лист';$('upd').textContent=ago();filters();
+  var old=S&&S.u&&(Date.now()/1000-S.u>300);$('warn').style.display=old?'block':'none';$('warn').textContent=old?'⚠ Данные старые: '+ago()+'. Включён ли ПК с ботом?':'';
+  if(!S){return}$('main').innerHTML=TAB=='d'?drawD():TAB=='p'?drawP():drawA()}
+function tick(){var now=Date.now()/1000;Array.prototype.forEach.call(document.querySelectorAll('[data-x]'),function(d){var l=+d.getAttribute('data-x')-now;d.textContent=hms(l);d.className='tm '+tclass(l)});$('upd').textContent=ago()}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.t){TAB=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});haptic();draw();window.scrollTo(0,0);return}
+  if(b.dataset.f){F=b.dataset.f;haptic();draw();return}
+  if(b.dataset.k){var k=b.dataset.k,v=b.dataset.v;haptic();
+    if(k=='p'){if(SEL.p[v])delete SEL.p[v];else SEL.p[v]=1}
+    else if(k=='r'){if(v=='ALL')SEL.r=SEL.r.ALL?{}:{ALL:1};else{delete SEL.r.ALL;if(SEL.r[v])delete SEL.r[v];else SEL.r[v]=1}}
+    else SEL[k]=v;draw();return}
+  if(b.id=='rf'){haptic('medium');b.textContent='…';call({a:'cmd',k:'refresh'}).catch(function(){});setTimeout(function(){load().then(function(){$('rf').textContent='↻'})},8000);return}
+  if(b.id=='add')return addAsap();
+});
+function addAsap(){var N=S.names||[],who=Object.keys(SEL.p).map(function(i){return N[+i]}),reg=Object.keys(SEL.r);
+  var txt=who.map(nm).join(', ')+'\n'+reg.join(' ')+' · '+SEL.t+' · '+{1:'Fair',2:'Standard',3:'Excellent'}[SEL.g];
+  var go=function(yes){if(!yes)return;BUSY=1;draw();
+    call({a:'cmd',k:'asap',w:who.join('|'),r:reg.join(' '),t:SEL.t,g:SEL.g}).then(function(j){waitRes(j.id)}).catch(function(x){BUSY=0;draw();toast('✗ '+x.message)})};
+  if(tg&&tg.showConfirm)tg.showConfirm('Добавить в ASAP?\n'+txt,go);else go(confirm('Добавить в ASAP?\n'+txt))}
+function waitRes(id,n){n=n||0;if(n>40){BUSY=0;draw();toast('Бот пока не ответил. Проверь, включён ли ПК, результат придёт в чат.');return}
+  setTimeout(function(){call({a:'res',id:id}).then(function(j){if(!j.res)return waitRes(id,n+1);BUSY=0;SEL.p={};haptic('heavy');toast(j.res.text,6000);load()}).catch(function(){waitRes(id,n+1)})},3000)}
+load();setInterval(tick,1000);setInterval(function(){if(!BUSY)load()},20000);
+</script>
+</body>
+</html>
