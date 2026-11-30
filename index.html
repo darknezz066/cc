@@ -106,7 +106,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="pn" id="pn"></div></div>
 <script>
-var BUILD='2026-11-30d';
+var BUILD='2026-11-30e';
 var tg=window.Telegram&&Telegram.WebApp;function isLight(){var sysDark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var tgDark=tg&&tg.colorScheme=='dark';return!(sysDark||tgDark)}var LIGHT=isLight();
 if(tg){tg.ready();tg.expand()}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){}}
@@ -186,7 +186,7 @@ function drawD(){var now=Date.now()/1000,r=rows(),f=findQ();if(!r.length)return 
   return hint(f,r)+r.map(function(x){var ph='';if(x.photo_exp){var l=x.photo_exp-now;ph='<div class="tm '+tclass(l)+'" data-x="'+x.photo_exp+'">'+hms(l)+'</div>'}
   var fl=/flag/i.test(x.type);
   return'<div class="rw" data-j="'+e(x.job)+'" data-r="'+e(x.id)+'"><div class="ic '+(fl?'f':'p')+'">'+(fl?'⚑':'P')+'</div><div class="mid"><div class="nm">'+(isNew(x)?'<span class="r">Нет работника</span>':e(nm(x.worker)))+' <span class="idn">'+e(x.id)+'</span></div>'+
-  '<div class="mu"><span class="st '+(SC[x.status]||'')+'">'+e(SN[x.status]||x.status)+'</span>'+e(when(x.start))+'</div><div class="mu">'+e(x.address)+'</div></div><div class="rt">'+ph+(x.eta?'<div class="mu">'+x.eta+' min</div>':'')+'</div></div>'}).join('')}
+  '<div class="mu"><span class="st '+(SC[x.status]||'')+'">'+e(SN[x.status]||x.status)+'</span>'+e(when(x.start))+'</div><div class="mu">'+e(x.address)+'</div></div><div class="rt">'+ph+(x.crew_photo?'<div class="mu">crew · фото '+e(x.crew_photo)+'</div>':'')+(x.eta?'<div class="mu">'+x.eta+' min</div>':'')+'</div></div>'}).join('')}
 function drawP(){var now=Date.now()/1000,f=findQ(),r=((S&&S.rows)||[]).filter(function(x){return x.photo_exp&&match(x,f)}).sort(function(a,b){return a.photo_exp-b.photo_exp});
   if(!r.length)return hint(f,(S.rows||[]))+'<div class="empty">'+(QS?'По «'+e(QS)+'» ничего нет':'Ни у кого не идёт фото')+'</div>';
   return hint(f,r)+r.map(function(x){var l=x.photo_exp-now,c=tclass(l),pc=l<0?100:Math.max(0,Math.min(100,l/7200*100));
