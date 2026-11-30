@@ -165,6 +165,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
   if(b.dataset.t){TAB=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});haptic();draw();window.scrollTo(0,0);return}
   if(b.dataset.f){F=b.dataset.f;haptic();draw();return}
   if(b.dataset.call){haptic('medium');var num=b.dataset.call.replace(/[^\d+]/g,'');if(num.charAt(0)!='+')num='+1'+num;
+    var pf=(tg&&tg.platform)||'',mob=/ios|android/.test(pf)||/iPhone|iPad|Android/i.test(navigator.userAgent);
+    if(mob){toast('📞 '+num+'\nОткрываю звонок…',4000);location.href='tel:'+num;return}   // телефон: приложение для звонков по умолчанию (Google Voice)
     var u='https://voice.google.com/u/0/calls?a=nc,'+encodeURIComponent(num);try{tg.openLink(u)}catch(x){window.open(u)}return}
   if(b.dataset.k){var k=b.dataset.k,v=b.dataset.v;haptic();
     if(k=='p'){if(SEL.p[v])delete SEL.p[v];else SEL.p[v]=1}
