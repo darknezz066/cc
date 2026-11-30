@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>C.C. Dispatch</title>
-<script>(function(){var g=new URLSearchParams(location.search).get('go');if(g&&/^(googlevoice:|shortcuts:\/\/run-shortcut)/.test(g)){document.write('<p style="font:16px sans-serif;padding:30px;color:#888">Открываю Google Voice…<br><br><a href="'+g.replace(/"/g,'')+'" style="color:#3dbb7a">Нажми, если не открылось</a></p>');location.href=g;window.GO=1}})();</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#14171c;--card:#1d2128;--card2:#252a33;--line:#2c323c;--tx:#e4e7ec;--hn:#8a93a2;--ac:#3dbb7a;--acs:rgba(61,187,122,.14);
@@ -55,7 +54,6 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,
 .st.sa{background:rgba(217,164,65,.14);color:var(--yel)}.st.se{background:var(--acs);color:var(--ac)}
 .bar{height:5px;border-radius:3px;background:var(--card2);margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}
 .big .tm{font-size:22px}
-.call{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--acs);font-size:19px;margin-left:4px}
 .ch.hot:not(.on){border-color:var(--red);color:var(--red)}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 6px;margin-bottom:12px}
 .lb{display:flex;align-items:center;gap:8px;font-weight:650;font-size:13px;color:var(--tx);margin-bottom:10px}
@@ -71,13 +69,36 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,
 .empty{color:var(--hn);text-align:center;padding:40px 10px}
 .toast{position:fixed;left:14px;right:14px;bottom:20px;z-index:9;padding:13px 15px;border-radius:14px;background:var(--card2);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.35);display:none;white-space:pre-line}
 .warn{background:rgba(217,164,65,.12);color:var(--yel);border-radius:12px;padding:9px 11px;margin:0 14px 10px;font-size:13px;display:none}
+.tab{font-size:13.5px;padding:9px 2px;position:relative}.tab i{font-style:normal;position:absolute;top:-5px;right:-2px;min-width:17px;height:17px;line-height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;padding:0 4px;font-weight:700}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.srch{display:flex;gap:6px;align-items:center;padding-bottom:10px}
+.sb{flex:1;min-width:0;position:relative}.sb input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:18px;padding:8px 30px 8px 32px;font:inherit;font-size:14px;outline:none}
+.sb input:focus{border-color:var(--ac)}.sb:before{content:"⌕";position:absolute;left:11px;top:5px;color:var(--hn);font-size:18px}
+.sb b{position:absolute;right:6px;top:5px;width:24px;height:24px;border-radius:12px;background:var(--card2);color:var(--hn);font-size:12px;text-align:center;line-height:24px;display:none;font-weight:400}
+.hint{font-size:13px;color:var(--hn);margin:-2px 0 10px;padding:8px 11px;border-radius:12px;background:var(--acs)}.hint b{color:var(--ac)}
+.rw[data-j]{cursor:pointer}
+.sw{display:block}.sw .who{font-weight:650;font-size:15.5px}.sw .bt{display:flex;gap:8px;margin-top:10px}
+.b2{flex:1;border:0;border-radius:12px;padding:11px 6px;font:inherit;font-size:14.5px;font-weight:650;background:var(--ac);color:#fff}
+.b2.gh{background:var(--card2);color:var(--tx);border:1px solid var(--line)}.b2:disabled{opacity:.55}
+.res{margin-top:9px;font-size:13.5px;font-weight:600}
+.x{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--hn);width:30px;height:30px;border-radius:15px;font-size:13px;margin-left:8px}
+.li{align-items:center}.li .mu{margin-left:auto}
+.dot{display:inline-block;width:7px;height:7px;border-radius:4px;background:var(--ac);margin-right:6px;vertical-align:1px}
+.ch.inq{opacity:.55}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:4px 0 6px}.kv span:nth-child(odd){color:var(--hn)}
+.note{background:var(--card2);border-radius:12px;padding:9px 11px;font-size:13.5px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
+.note.y{background:rgba(217,164,65,.13);color:var(--yel)}
+.ph{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block;background:var(--card2)}
+.acts{display:flex;gap:8px;margin:10px 0 12px}
+.hs{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}.hs:first-of-type{border-top:0}.hs .mu{flex:none;width:76px}
+.sheet .pn{padding-bottom:40px}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="hd"><h1 id="ttl">Dispatch</h1><span class="mu" id="upd"></span><button class="rf" id="cfg">⚙</button><button class="rf" id="rf">↻</button></div>
-  <div class="tabs"><button class="tab on" data-t="d">Dispatch</button><button class="tab" data-t="p">Фото</button><button class="tab" data-t="a">ASAP</button></div>
-  <div class="flt" id="flt"></div>
+  <div class="tabs"><button class="tab on" data-t="d">Dispatch</button><button class="tab" data-t="p">Фото</button><button class="tab" data-t="s">Пересменки</button><button class="tab" data-t="a">ASAP</button></div>
+  <div class="srch" id="srch"><div class="sb"><input id="q" type="search" placeholder="Имя или № работы" autocomplete="off" enterkeyhint="search"><b id="qx">✕</b></div><span id="flt" style="display:flex;gap:6px"></span></div>
 </div>
 <div class="warn" id="warn"></div>
 <div class="wrap" id="main"><div class="empty">Загружаю…</div></div>
@@ -85,17 +106,21 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="pn" id="pn"></div></div>
 <script>
-if(window.GO)throw 0;
+var BUILD='2026-11-30c';
 var tg=window.Telegram&&Telegram.WebApp;function isLight(){var sysDark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;var tgDark=tg&&tg.colorScheme=='dark';return!(sysDark||tgDark)}var LIGHT=isLight();
 if(tg){tg.ready();tg.expand()}
-var Q=new URLSearchParams(location.search), API=Q.get('s')?'https://script.google.com/macros/s/'+Q.get('s')+'/exec':'';
-var S=null, TAB='d', F='all', SEL={p:{},r:{},t:'',g:'2'}, BUSY=0;
-var SN={cannot_secure:'Cannot Secure',secured:'Secured',crew_arrived:'Crew Arrived',on_location:'On Location',en_route:'En Route',assigned:'Assigned',pending:'Pending'};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){}}
+var Q=new URLSearchParams(location.search),SID=Q.get('s')||ls('cc_s')||'',API='';
+function setSid(s){SID=s;API=s?'https://script.google.com/macros/s/'+s+'/exec':'';if(s){ls('cc_s',s);try{tg.CloudStorage.setItem('s',s)}catch(x){}}}
+setSid(SID);
+var S=null,TAB=ls('cc_tab')||'d',F='all',QS='',SEL={p:{},r:{},t:'',g:'2'},BUSY=0,FREE=null,FREEONLY=0,DET={},CUR=null,PEND={};
+if(!/^[dpsa]$/.test(TAB))TAB='d';
+var SN={cannot_secure:'Cannot Secure',secured:'Secured',crew_arrived:'Crew Arrived',on_location:'On Location',en_route:'En Route',assigned:'Assigned',pending:'Pending',review:'Review',finished:'Finished',cancelled:'Cancelled',unconfirmed_cancel:'Unconfirmed Cancel',cancelled_billable:'Cancelled Billable'};
 var SC={cannot_secure:'sc',secured:'ss',crew_arrived:'ss',on_location:'ss',en_route:'se',assigned:'sa',pending:'sa'};
 function $(i){return document.getElementById(i)}
 var FONTS=[['system','Системный','как в Telegram'],['Inter','Inter','самый читаемый'],['Manrope','Manrope','округлый, современный'],['Onest','Onest','мягкий, для кириллицы'],['Golos Text','Golos','строгий, госуслуги'],['Rubik','Rubik','дружелюбный, круглый']];
 var THEMES=[['auto','Авто','тёмный Telegram или телефон — чёрное стекло, иначе белое'],['gd','Стекло чёрное',''],['gl','Стекло светлое',''],['graphite','Графит','спокойный тёмный']];
-var CFG={theme:'auto',font:'Manrope',call:'gv'};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem('cc_cfg')||'{}'))}catch(x){}
+var CFG={theme:'auto',font:'Manrope'};try{CFG=Object.assign(CFG,JSON.parse(ls('cc_cfg')||'{}'))}catch(x){}
 function loadFont(f){if(f=='system'||document.getElementById('gf_'+f))return;var l=document.createElement('link');l.id='gf_'+f;l.rel='stylesheet';
   l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f)+':wght@400;500;600;700&display=swap';document.head.appendChild(l)}
 function applyCfg(){var t=CFG.theme=='auto'?(LIGHT?'gl':'gd'):CFG.theme,c=document.documentElement;
@@ -103,102 +128,208 @@ function applyCfg(){var t=CFG.theme=='auto'?(LIGHT?'gl':'gd'):CFG.theme,c=docume
   var bg=t=='gl'?'#f2f5f1':t=='gd'?'#13161c':(LIGHT?'#f3f4f6':'#14171c');try{tg.setHeaderColor(bg);tg.setBackgroundColor(bg)}catch(x){}
   if(CFG.font!='system')loadFont(CFG.font);
   document.body.style.fontFamily=(CFG.font=='system'?'':"'"+CFG.font+"',")+'-apple-system,system-ui,Roboto,sans-serif'}
-function saveCfg(){try{localStorage.setItem('cc_cfg',JSON.stringify(CFG))}catch(x){}applyCfg();drawCfg();draw()}
-function drawCfg(){var h='<div class="hd" style="margin-bottom:12px"><h1>Вид</h1><button class="rf" id="cls">✕</button></div><div class="lb">Тема</div>';
+function saveCfg(){ls('cc_cfg',JSON.stringify(CFG));applyCfg();drawCfg();draw()}
+function drawCfg(){var h='<div class="hd" style="margin-bottom:12px"><h1>Вид</h1><button class="rf" data-close="1">✕</button></div><div class="lb">Тема</div>';
   h+=THEMES.map(function(t){return'<button class="opt'+(CFG.theme==t[0]?' on':'')+'" data-th="'+t[0]+'"><div>'+t[1]+(t[2]?'<small>'+t[2]+'</small>':'')+'</div></button>'}).join('');
   h+='<div class="lb" style="margin-top:14px">Шрифт</div>';
   FONTS.forEach(function(f){if(f[0]!='system')loadFont(f[0])});
   h+=FONTS.map(function(f){var ff=f[0]=='system'?'-apple-system,system-ui,sans-serif':"'"+f[0]+"',sans-serif";
     return'<button class="opt'+(CFG.font==f[0]?' on':'')+'" data-fo="'+f[0]+'"><div style="font-family:'+ff+'"><span class="smp">Akhmat Dotdaev · 01:04:55</span><small>'+f[1]+' — '+f[2]+' · Работы на месте</small></div></button>'}).join('');
+  h+='<div class="mu" style="margin-top:14px;text-align:center">версия '+BUILD+'</div>';
   $('pn').innerHTML=h}
+function sheet(on){$('sheet').style.display=on?'flex':'none';if(!on)CUR=null}
 
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function hms(x){var n=x<0;x=Math.abs(Math.round(x));var h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return(n?'−':'')+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2)}
 function when(s){var m=/\d{4}-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(s||'');if(!m)return'';var h=+m[3],ap=h<12?'AM':'PM';h=h%12||12;return m[1]+'/'+m[2]+' '+h+':'+m[4]+' '+ap}
+function hm(s){var m=/(\d\d):(\d\d)/.exec(String(s||'').slice(10));return m?m[1]+':'+m[2]:''}
 function nm(s){return String(s||'').replace(/\s*-\s*Y$/i,'')}
-function copyText(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';
-  document.body.appendChild(a);a.select();a.setSelectionRange(0,99);var ok=document.execCommand('copy');document.body.removeChild(a);if(ok)return true}catch(x){}
-  try{navigator.clipboard.writeText(t);return true}catch(x){return false}}
 function haptic(t){try{tg.HapticFeedback.impactOccurred(t||'light')}catch(x){}}
 function toast(t,ms){var d=$('toast');d.textContent=t;d.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(function(){d.style.display='none'},ms||3500)}
+function ask(t,cb){if(tg&&tg.showConfirm)try{return tg.showConfirm(t,cb)}catch(x){}cb(confirm(t))}
+function openUrl(u){try{tg.openLink(u)}catch(x){window.open(u)}}
 function call(params){
-  if(!API)return Promise.reject(new Error('нет адреса скрипта (параметр s)'));
+  if(!API)return Promise.reject(new Error('Открой приложение один раз кнопкой «Dispatch» в чате с ботом'));
   params.init=tg?tg.initData:'';var u=API+'?'+new URLSearchParams(params).toString();
   return fetch(u).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'ошибка');return j});
 }
+// команда боту и ожидание ответа: cb(res) или cb(null) если бот молчит
+function cmd(p,cb,fast){return call(Object.assign({a:'cmd'},p)).then(function(j){waitRes(j.id,cb,fast)}).catch(function(x){cb({ok:false,text:'✗ '+x.message})})}
+function waitRes(id,cb,fast,n){n=n||0;if(n>(fast?60:40))return cb(null);
+  setTimeout(function(){call({a:'res',id:id}).then(function(j){if(!j.res)return waitRes(id,cb,fast,n+1);cb(j.res)}).catch(function(){waitRes(id,cb,fast,n+1)})},fast?1500:3000)}
 function load(){return call({a:'state'}).then(function(j){S=j.state;draw()}).catch(function(x){$('main').innerHTML='<div class="empty">✗ '+e(x.message)+'</div>'})}
 function ago(){if(!S||!S.u)return'';var a=Math.round(Date.now()/1000-S.u);return a<60?'обновлено '+a+' с назад':'обновлено '+Math.round(a/60)+' мин назад'}
 function isNew(x){return!String(x.worker||'').trim()}
-function rows(){var r=(S&&S.rows)||[];if(F=='new')return r.filter(isNew);return r}
-function filters(){if(TAB!='d'){$('flt').innerHTML='';return}
-  var n=((S&&S.rows)||[]).filter(isNew).length,o=[['all','Все'],['new','New'+(n?' · '+n:'')]];
-  $('flt').innerHTML=o.map(function(x){return'<button class="ch'+(F==x[0]?' on':'')+(x[0]=='new'&&n?' hot':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('');}
+// ---------- поиск: имя (с парами аккаунтов), № работы, адрес ----------
+var TRL={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+function canon(s){s=String(s||'').toLowerCase().split('').map(function(c){return TRL[c]!=null?TRL[c]:c}).join('');
+  [['kh','h'],['sch','s'],['sh','s'],['zh','z'],['ts','c'],['ch','c'],['ph','f'],['th','t'],['ck','k'],['q','k'],['w','v'],['y','i'],['j','i'],['x','ks']].forEach(function(p){s=s.split(p[0]).join(p[1])});
+  return s.replace(/[^a-z0-9]/g,'').replace(/(.)\1+/g,'$1')}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=n;i++)d[i]=i;for(i=1;i<=m;i++){var p=d[0];d[0]=i;for(j=1;j<=n;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[n]}
+function sim(q,n){q=canon(q);n=canon(n);if(!q||!n)return 0;if(q.length>=3&&n.indexOf(q)==0)return .92;return 1-lev(q,n)/Math.max(q.length,n.length)}
+function toks(s){return nm(s).split(/[^\wа-яё']+/i).filter(function(t){return t.length>=2})}
+function nameHit(q,name){var qt=toks(q),nt=toks(name);if(!qt.length)return false;
+  return qt.every(function(a){return nt.some(function(b){return sim(a,b)>=.78})})}
+function findQ(){var q=String(QS||'').trim();if(!q)return null;
+  if(/^\d{3,}$/.test(q))return{job:q};
+  var set={},hits=[];((S&&S.groups)||[]).forEach(function(g){var by=g.filter(function(n){return nameHit(q,n)});
+    if(by.length){g.forEach(function(n){set[canon(nm(n))]=1});hits.push({by:by,g:g})}});
+  return{q:q.toLowerCase(),set:set,hits:hits}}
+function match(x,f){if(!f)return true;if(f.job)return String(x.job||'').indexOf(f.job)>=0||String(x.id||'').indexOf(f.job)>=0;
+  return!!f.set[canon(nm(x.worker))]||nameHit(f.q,x.worker)||String(x.address||'').toLowerCase().indexOf(f.q)>=0}
+function hint(f,list){if(!f||f.job||!f.hits.length)return'';var out=[];
+  f.hits.forEach(function(h){var on=list.filter(function(x){return h.g.some(function(n){return canon(nm(n))==canon(nm(x.worker))})});
+    on.forEach(function(x){if(!h.by.some(function(n){return canon(nm(n))==canon(nm(x.worker))}))
+      out.push(e(nm(h.by[0]))+' → сейчас <b>'+e(nm(x.worker))+'</b> (пара) · '+e(x.id))})});
+  return out.length?'<div class="hint">'+out.join('<br>')+'</div>':''}
+
+function rows(){var r=(S&&S.rows)||[],f=findQ();if(F=='new'&&TAB=='d')r=r.filter(isNew);return r.filter(function(x){return match(x,f)})}
+function swapCount(){var s=(S&&S.swaps&&S.swaps.list)||[];return s.filter(function(x){return!x.res||/^⏳/.test(x.res)}).length+((S&&S.late)||[]).length}
+function filters(){$('srch').style.display=(TAB=='d'||TAB=='p')?'flex':'none';
+  if(TAB!='d'){$('flt').innerHTML='';return}
+  var n=((S&&S.rows)||[]).filter(isNew).length;
+  $('flt').innerHTML=[['all','Все'],['new','New'+(n?' · '+n:'')]].map(function(x){return'<button class="ch'+(F==x[0]?' on':'')+(x[0]=='new'&&n?' hot':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')}
+function tabs(){var n=S?swapCount():0;document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t==TAB);
+  if(b.dataset.t=='s')b.innerHTML='Пересменки'+(n?'<i>'+n+'</i>':'')})}
 function tclass(l){return l<0?'r':l<=1800?'y':'g'}
-function drawD(){var now=Date.now()/1000,r=rows();if(!r.length)return'<div class="empty">'+(F=='new'?'Новых работ без работника нет':'Пусто')+'</div>';
-  return r.map(function(x){var ph='';if(x.photo_exp){var l=x.photo_exp-now;ph='<div class="tm '+tclass(l)+'" data-x="'+x.photo_exp+'">'+hms(l)+'</div>'}
-  var f=/flag/i.test(x.type);
-  return'<div class="rw"><div class="ic '+(f?'f':'p')+'">'+(f?'⚑':'P')+'</div><div class="mid"><div class="nm">'+(isNew(x)?'<span class="r">Нет работника</span>':e(nm(x.worker)))+' <span class="idn">'+e(x.id)+'</span></div>'+
+function noFound(){return'<div class="empty">'+(QS?'По «'+e(QS)+'» ничего нет':F=='new'?'Новых работ без работника нет':'Пусто')+'</div>'}
+function drawD(){var now=Date.now()/1000,r=rows(),f=findQ();if(!r.length)return hint(f,(S.rows||[]))+noFound();
+  return hint(f,r)+r.map(function(x){var ph='';if(x.photo_exp){var l=x.photo_exp-now;ph='<div class="tm '+tclass(l)+'" data-x="'+x.photo_exp+'">'+hms(l)+'</div>'}
+  var fl=/flag/i.test(x.type);
+  return'<div class="rw" data-j="'+e(x.job)+'" data-r="'+e(x.id)+'"><div class="ic '+(fl?'f':'p')+'">'+(fl?'⚑':'P')+'</div><div class="mid"><div class="nm">'+(isNew(x)?'<span class="r">Нет работника</span>':e(nm(x.worker)))+' <span class="idn">'+e(x.id)+'</span></div>'+
   '<div class="mu"><span class="st '+(SC[x.status]||'')+'">'+e(SN[x.status]||x.status)+'</span>'+e(when(x.start))+'</div><div class="mu">'+e(x.address)+'</div></div><div class="rt">'+ph+(x.eta?'<div class="mu">'+x.eta+' min</div>':'')+'</div></div>'}).join('')}
-function drawP(){var now=Date.now()/1000,r=((S&&S.rows)||[]).filter(function(x){return x.photo_exp}).sort(function(a,b){return a.photo_exp-b.photo_exp});
-  if(!r.length)return'<div class="empty">Ни у кого не идёт фото</div>';
-  return r.map(function(x){var l=x.photo_exp-now,c=tclass(l),pc=l<0?100:Math.max(0,Math.min(100,l/7200*100));
-  return'<div class="rw big" style="display:block"><div style="display:flex;align-items:center;gap:10px"><div class="mid"><div class="nm">'+e(nm(x.worker))+'</div><div class="mu">'+e(x.id)+' · '+e(x.address)+'</div></div>'+
+function drawP(){var now=Date.now()/1000,f=findQ(),r=((S&&S.rows)||[]).filter(function(x){return x.photo_exp&&match(x,f)}).sort(function(a,b){return a.photo_exp-b.photo_exp});
+  if(!r.length)return hint(f,(S.rows||[]))+'<div class="empty">'+(QS?'По «'+e(QS)+'» ничего нет':'Ни у кого не идёт фото')+'</div>';
+  return hint(f,r)+r.map(function(x){var l=x.photo_exp-now,c=tclass(l),pc=l<0?100:Math.max(0,Math.min(100,l/7200*100));
+  return'<div class="rw big" style="display:block" data-j="'+e(x.job)+'" data-r="'+e(x.id)+'"><div style="display:flex;align-items:center;gap:10px"><div class="mid"><div class="nm">'+e(nm(x.worker))+'</div><div class="mu">'+e(x.id)+' · '+e(x.address)+'</div></div>'+
   '<div class="tm '+c+'" data-x="'+x.photo_exp+'">'+hms(l)+'</div>'+'</div><div class="bar"><i class="'+c+'" style="width:'+pc+'%;background:var(--'+(c=='r'?'red':c=='y'?'yel':'ac')+')"></i></div></div>'}).join('')}
-function chip(k,v,t,on){return'<button class="ch'+(on?' on':'')+'" data-k="'+k+'" data-v="'+e(v)+'">'+e(t)+'</button>'}
+function rowOf(job){return((S&&S.rows)||[]).filter(function(x){return String(x.job)==String(job)})}
+function drawS(){var sw=(S&&S.swaps)||{},L=sw.list||[],late=(S&&S.late)||[],h='';
+  h+='<div class="lb" style="margin:2px 2px 10px">Нужна пересменка<span>'+(L.length?L.length:'')+'</span></div>';
+  if(!L.length)h+='<div class="rw"><div class="mid mu">'+(sw.err?'⚠ '+e(sw.err)+': обнови token.txt':!sw.t?'Бот ещё не смотрел платформу (после запуска — до 2 мин)':'✓ Сейчас никому не нужна')+'</div></div>';
+  h+=L.map(function(x){var r=rowOf(x.job)[0]||{},p=PEND[x.job],res=p||x.res,busy=/^⏳/.test(res||'');
+    return'<div class="rw sw" data-j="'+e(x.job)+'"><div class="who">'+e(x.who.replace(/-Y\b/g,''))+'</div><div class="mu">№'+e(x.job)+' · '+e(x.when)+'</div>'+(r.address?'<div class="mu">'+e(r.address)+'</div>':'')+
+    (res?'<div class="res '+(/^✓|^ℹ/.test(res)?'g':/^✗/.test(res)?'r':'y')+'">'+e(res)+'</div>':'')+
+    (!res||/^✗|^↻/.test(res)?'<div class="bt"><button class="b2" data-sw="'+e(x.job)+'" data-do="do">✓ Заменить</button><button class="b2 gh" data-sw="'+e(x.job)+'" data-do="skip">Не сейчас</button></div>':'')+'</div>'}).join('');
+  h+='<div class="lb" style="margin:16px 2px 10px">Не вышли на смену<span>'+(late.length?late.length:'')+'</span></div>';
+  h+=late.length?late.map(function(x){return'<div class="rw" data-j="'+e(x.job)+'"><div class="mid"><div class="nm">'+e(nm(x.worker))+' <span class="idn">'+e(x.id)+'</span></div>'+
+    '<div class="mu"><span class="st '+(SC[x.status]||'')+'">'+e(SN[x.status]||x.status)+'</span>смена с '+e(hm(x.start))+' · стоит '+e(nm(x.now))+'</div></div><div class="rt"><div class="tm r">+'+x.late_min+'<span class="mu"> мин</span></div></div></div>'}).join('')
+    :'<div class="rw"><div class="mid mu">✓ Все на месте</div></div>';
+  if(sw.t)h+='<div class="mu" style="text-align:center;margin-top:6px">Платформу смотрю каждые 5 мин · последний раз '+new Date(sw.t*1000).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+'</div>';
+  return h}
+function chip(k,v,t,on,cls){return'<button class="ch'+(on?' on':'')+(cls?' '+cls:'')+'" data-k="'+k+'" data-v="'+e(v)+'">'+t+'</button>'}
+function inAsap(){var o={};(((S&&S.asap)||{}).rows||[]).forEach(function(x){o[canon(x[0].replace(/\s+(BX|BK|QU|M|SI|WC)(\s+(BX|BK|QU|M|SI|WC))*$/i,''))]=1});return o}
 function drawA(){var a=(S&&S.asap)||{},h='<div class="sec"><div class="lb">Сейчас в ASAP<span>'+(a.rows?a.rows.length+' чел.':'')+'</span></div>';
   if(a.err)h+='<div class="r" style="padding-bottom:8px">'+e(a.err)+'</div>';
   else if(!a.rows)h+='<div class="mu" style="padding-bottom:8px">Загружаю…</div>';
   else if(!a.rows.length)h+='<div class="mu" style="padding-bottom:8px">Пока никого</div>';
-  else h+=a.rows.map(function(x){return'<div class="li"><span>'+e(x[0])+'</span><span class="mu">'+e(x[1])+' · '+e(x[2])+'</span></div>'}).join('');
+  else h+=a.rows.map(function(x,i){var k=x[3]+'|'+x[4]+'|'+x[1],p=PEND['d:'+k];return'<div class="li"><span>'+e(x[0])+'</span><span class="mu">'+e(x[1])+' · '+e(x[2])+'</span>'+
+    (p?'<span class="mu" style="margin-left:8px">'+e(p)+'</span>':x[3]!=null?'<button class="x" data-del="'+e(k)+'" data-nm="'+e(x[0]+' · '+x[1])+'">✕</button>':'')+'</div>'}).join('');
   h+='</div>';
-  var N=(S&&S.names)||[],np=Object.keys(SEL.p).length;
-  h+='<div class="sec"><div class="lb"><b>1</b>Кто<span>'+(np?'выбрано: '+np:'можно несколько')+'</span></div><div class="grid">'+N.map(function(n,i){return chip('p',i,nm(n),SEL.p[i])}).join('')+'</div></div>';
+  var N=(S&&S.names)||[],np=Object.keys(SEL.p).length,fr={},ia=inAsap(),nf=0;
+  if(FREE&&FREE.free)FREE.free.forEach(function(x){fr[canon(nm(x.main))]=1});
+  var idx=N.map(function(n,i){return i});N.forEach(function(n){if(fr[canon(nm(n))])nf++});
+  idx.sort(function(a,b){return(fr[canon(nm(N[b]))]?1:0)-(fr[canon(nm(N[a]))]?1:0)});
+  if(FREEONLY)idx=idx.filter(function(i){return fr[canon(nm(N[i]))]||SEL.p[i]});
+  var fs=!FREE?'':FREE.loading?'смотрю, кто свободен…':FREE.error?'✗ '+e(FREE.error):'';
+  h+='<div class="sec"><div class="lb"><b>1</b>Кто<span>'+(np?'выбрано: '+np:'можно несколько')+'</span></div>'+
+    '<div class="row"><button class="ch'+(!FREEONLY?' on':'')+'" data-fo2="0">Все</button><button class="ch'+(FREEONLY?' on':'')+'" data-fo2="1"><span class="dot"></span>Свободны'+(FREE&&FREE.free?' · '+nf:'')+'</button></div>'+
+    (fs?'<div class="mu" style="margin-bottom:6px">'+fs+'</div>':'')+
+    '<div class="grid">'+idx.map(function(i){var n=N[i],c=canon(nm(n));return chip('p',i,(fr[c]?'<span class="dot"></span>':'')+e(nm(n))+(ia[c]?' <span class="mu">· в ASAP</span>':''),SEL.p[i],ia[c]&&!SEL.p[i]?'inq':'')}).join('')+'</div></div>';
   h+='<div class="sec"><div class="lb"><b>2</b>Регион</div><div class="row">'+['ALL','BX','BK','QU','M','SI','WC'].map(function(r){return chip('r',r,r,SEL.r[r])}).join('')+'</div></div>';
   h+='<div class="sec"><div class="lb"><b>3</b>Тип</div><div class="row">'+[['spotter','Spotter'],['flagger','Flagger'],['both','Both']].map(function(t){return chip('t',t[0],t[1],SEL.t==t[0])}).join('')+'</div></div>';
   h+='<div class="sec"><div class="lb"><b>4</b>Grade</div><div class="row">'+[['1','Fair'],['2','Standard'],['3','Excellent']].map(function(g){return chip('g',g[0],g[1],SEL.g==g[0])}).join('')+'</div></div>';
   return h}
+function loadFree(force){if(FREE&&(FREE.loading||(!force&&FREE.t&&Date.now()/1000-FREE.t<180)))return;
+  FREE={loading:1,free:FREE&&FREE.free,t:FREE&&FREE.t};draw();
+  cmd({k:'free'},function(r){var d=null;try{d=r&&JSON.parse(r.text)}catch(x){}
+    FREE=!r?{error:'бот не ответил'}:d&&d.free?{free:d.free,t:d.t}:{error:(d&&d.error)||r.text};if(TAB=='a')draw()})}
 function bottom(){var on=TAB=='a'&&S;$('bottom').style.display=on?'block':'none';if(!on)return;
   var np=Object.keys(SEL.p).length,nr=Object.keys(SEL.r).length,ok=np&&SEL.t&&nr,miss=[];
   if(!np)miss.push('кто');if(!nr)miss.push('регион');if(!SEL.t)miss.push('тип');
   $('sum').textContent=ok?np+' чел. · '+Object.keys(SEL.r).join(' ')+' · '+SEL.t+' · '+{1:'Fair',2:'Standard',3:'Excellent'}[SEL.g]:'Выбери: '+miss.join(', ');
   $('add').disabled=!ok||BUSY;$('add').textContent=BUSY?'Добавляю…':'Добавить в ASAP'}
-function draw(){$('ttl').textContent=TAB=='d'?'Dispatch'+(S&&S.rows?' · '+rows().length:''):TAB=='p'?'Фото':'ASAP-лист';$('upd').textContent=ago();filters();
+function draw(){$('ttl').textContent=TAB=='d'?'Dispatch'+(S&&S.rows?' · '+rows().length:''):TAB=='p'?'Фото':TAB=='s'?'Пересменки':'ASAP-лист';$('upd').textContent=ago();filters();tabs();
   var old=S&&S.u&&(Date.now()/1000-S.u>300);$('warn').style.display=old?'block':'none';$('warn').textContent=old?'⚠ Данные старые: '+ago()+'. Включён ли ПК с ботом?':'';
-  if(!S){return}$('main').innerHTML=TAB=='d'?drawD():TAB=='p'?drawP():drawA();bottom()}
+  if(!S){return}var y=window.scrollY;$('main').innerHTML=TAB=='d'?drawD():TAB=='p'?drawP():TAB=='s'?drawS():drawA();bottom();if(CUR)drawJob()}
 function tick(){var now=Date.now()/1000;Array.prototype.forEach.call(document.querySelectorAll('[data-x]'),function(d){var l=+d.getAttribute('data-x')-now;d.textContent=hms(l);d.className='tm '+tclass(l)});$('upd').textContent=ago()}
-document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.t){TAB=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});haptic();draw();window.scrollTo(0,0);return}
+
+// ---------- карточка работы ----------
+function openJob(job,rid){CUR={job:String(job),rid:rid||''};drawJob();sheet(true);haptic();
+  var d=DET[CUR.job];if(d&&Date.now()-d.at<60000)return;
+  DET[CUR.job]={loading:1,at:Date.now(),d:d&&d.d};drawJob();
+  var j=CUR.job;cmd({k:'job',w:j},function(r){var d=null;try{d=r&&JSON.parse(r.text)}catch(x){}
+    DET[j]={at:Date.now(),d:d&&!d.error?d:(DET[j]&&DET[j].d),err:!r?'бот не ответил':d&&d.error?d.error:(!d?r.text:'')};if(CUR&&CUR.job==j)drawJob()},true)}
+function drawJob(){if(!CUR)return;var D=DET[CUR.job]||{},d=D.d||{},rs=rowOf(CUR.job),r=rs.filter(function(x){return x.id==CUR.rid})[0]||rs[0]||{};
+  var addr=d.address||r.address||'',h='<div class="hd" style="margin-bottom:6px"><h1>№'+e(CUR.job)+'</h1><span class="mu">'+e(d.type||r.type||'')+'</span><button class="rf" data-close="1">✕</button></div>';
+  h+='<div style="font-size:16px;font-weight:600">'+e(addr)+'</div>'+(d.structure?'<div class="mu">'+e(d.structure)+'</div>':'');
+  var q=d.lat&&d.lon&&d.lat!='None'?d.lat+','+d.lon:addr;
+  h+='<div class="acts"><button class="b2" data-map="'+e(q)+'">📍 Карта</button><button class="b2 gh" data-copy="'+e(CUR.job)+'">Копировать №</button></div>';
+  if(r.worker||r.status)h+='<div class="note"><b>'+e(nm(r.worker)||'Нет работника')+'</b> · '+e(SN[r.status]||r.status||'')+(r.eta?' · ETA '+r.eta+' min':'')+'</div>';
+  if(D.loading&&!D.d)h+='<div class="mu" style="padding:10px 0">⏳ Загружаю подробности…</div>';
+  if(D.err)h+='<div class="note y">'+e(D.err)+'</div>';
+  if(D.d){
+    (d.alerts||[]).forEach(function(a){h+='<div class="note y">⚠ '+e(a)+'</div>'});
+    if(d.note)h+='<div class="note">'+e(d.note)+'</div>';
+    if(d.loc_note&&d.loc_note!=d.note)h+='<div class="note">'+e(d.loc_note)+'</div>';
+    h+='<div class="kv"><span>Начало</span><span>'+e(when(d.start))+'</span><span>Конец</span><span>'+(d.finish?e(when(d.finish)):'until released')+'</span>'+
+      (d.area?'<span>Район</span><span>'+e(d.area)+'</span>':'')+(d.supervisor?'<span>Супервайзер</span><span>'+e(d.supervisor)+'</span>':'')+'</div>';
+    var p=(d.photos||[])[0];
+    if(p){h+='<div class="lb" style="margin-top:12px">Последнее фото<span>'+e(when(p.t))+' · '+e(nm(p.by))+'</span></div>'+
+      '<img class="ph" src="'+e(p.url)+'" data-img="'+e(p.url)+'" alt="" onerror="this.outerHTML=\'<div class=note>Фото не открылось</div>\'">'}
+    if((d.shifts||[]).length){h+='<div class="lb" style="margin-top:14px">Смены</div>'+d.shifts.map(function(s){return'<div class="hs"><span class="mu">'+e(when(s.start).replace(/ (AM|PM)$/,'$1'))+'</span><span style="flex:1"><b>'+e(nm(s.name))+'</b> <span class="st '+(SC[s.status]||'')+'">'+e(SN[s.status]||s.status)+'</span>'+
+      (s.in?'<br><span class="mu">пришёл '+e(hm(s.in))+(s.out?' · ушёл '+e(hm(s.out)):'')+(s.hours?' · '+(+s.hours).toFixed(1)+' ч':'')+'</span>':'')+'</span></div>'}).join('')}
+    if((d.notes||[]).length){h+='<div class="lb" style="margin-top:14px">Комментарии и история</div>'+d.notes.map(function(n){return'<div class="hs"><span class="mu">'+e(when(n.t).replace(/ (AM|PM)$/,'$1'))+'</span><span style="flex:1">'+e(n.body)+'</span></div>'}).join('')}
+  }
+  var sc=$('pn').scrollTop;$('pn').innerHTML=h;$('pn').scrollTop=sc}
+
+// ---------- нажатия ----------
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');
+  if(!b){var rw=ev.target.closest('[data-j]');if(rw&&!ev.target.closest('.sheet'))openJob(rw.dataset.j,rw.dataset.r);
+    var im=ev.target.closest('[data-img]');if(im)openUrl(im.dataset.img);return}
+  if(b.dataset.t){TAB=b.dataset.t;ls('cc_tab',TAB);haptic();if(TAB=='a')loadFree();draw();window.scrollTo(0,0);return}
   if(b.dataset.f){F=b.dataset.f;haptic();draw();return}
-  if(b.dataset.call){haptic('medium');var num=b.dataset.call.replace(/[^\d+]/g,'');if(num.charAt(0)!='+')num='+1'+num;
-    var pf=(tg&&tg.platform)||'',mob=/ios|android/.test(pf)||/iPhone|iPad|Android/i.test(navigator.userAgent);
-    if(/android/i.test(pf)||/Android/i.test(navigator.userAgent)){location.href='tel:'+num;return}
-    if(mob){copyText(num);var tgt='googlevoice:'+num.replace('+','');
-      var page=location.origin+location.pathname+'?go='+encodeURIComponent(tgt);toast('📞 '+num+' скопирован\nВ Google Voice: набор номера → «Вставить» → звонок',6000);
-      try{tg.openLink(page)}catch(x){location.href=tgt}return}
-    var u='https://voice.google.com/u/0/calls?a=nc,'+encodeURIComponent(num);try{tg.openLink(u)}catch(x){window.open(u)}return}
+  if(b.dataset.fo2!=null){FREEONLY=+b.dataset.fo2;haptic();if(FREEONLY)loadFree(true);draw();return}
   if(b.dataset.k){var k=b.dataset.k,v=b.dataset.v;haptic();
     if(k=='p'){if(SEL.p[v])delete SEL.p[v];else SEL.p[v]=1}
     else if(k=='r'){if(v=='ALL')SEL.r=SEL.r.ALL?{}:{ALL:1};else{delete SEL.r.ALL;if(SEL.r[v])delete SEL.r[v];else SEL.r[v]=1}}
     else SEL[k]=v;draw();return}
-  if(b.id=='rf'){haptic('medium');b.textContent='…';call({a:'cmd',k:'refresh'}).catch(function(){});setTimeout(function(){load().then(function(){$('rf').textContent='↻'})},8000);return}
+  if(b.dataset.sw){var j=b.dataset.sw,doit=b.dataset.do=='do',x=((S.swaps||{}).list||[]).filter(function(y){return y.job==j})[0]||{};
+    var go=function(yes){if(!yes)return;haptic('medium');PEND[j]=doit?'⏳ Меняю…':'⏳ Убираю…';draw();
+      cmd({k:'swap',w:j,t:doit?'do':'skip'},function(r){delete PEND[j];if(!r){toast('Бот пока не ответил. Итог придёт в чат.');return}
+        haptic(r.ok?'heavy':'rigid');toast(r.text,5000);load()})};
+    return doit?ask('Заменить?\n'+x.who.replace(/-Y\b/g,'')+'\n'+x.when,go):go(true)}
+  if(b.dataset.del){var k2=b.dataset.del;ask('Убрать из ASAP?\n'+b.dataset.nm,function(yes){if(!yes)return;haptic('medium');PEND['d:'+k2]='⏳';draw();
+    cmd({k:'asapdel',w:k2},function(r){delete PEND['d:'+k2];toast(r?r.text:'Бот пока не ответил. Итог придёт в чат.',5000);load()})});return}
+  if(b.dataset.map){openUrl('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.dataset.map));return}
+  if(b.dataset.copy){try{navigator.clipboard.writeText(b.dataset.copy)}catch(x){}toast('Скопировано: '+b.dataset.copy,1800);haptic();return}
+  if(b.id=='rf'){haptic('medium');b.textContent='…';call({a:'cmd',k:'refresh'}).catch(function(){});if(TAB=='a')loadFree(true);setTimeout(function(){load().then(function(){$('rf').textContent='↻'})},8000);return}
   if(b.id=='add')return addAsap();
-  if(b.id=='cfg'){drawCfg();$('sheet').style.display='flex';haptic();return}
-  if(b.id=='cls'){$('sheet').style.display='none';return}
+  if(b.id=='cfg'){CUR=null;drawCfg();sheet(true);haptic();return}
+  if(b.dataset.close){sheet(false);return}
   if(b.dataset.th){CFG.theme=b.dataset.th;haptic();saveCfg();return}
   if(b.dataset.fo){CFG.font=b.dataset.fo;haptic();saveCfg();return}
-  if(b.dataset.cl){CFG.call=b.dataset.cl;haptic();saveCfg();return}
 });
+$('q').addEventListener('input',function(){QS=this.value;$('qx').style.display=QS?'block':'none';draw()});
+$('q').addEventListener('keydown',function(ev){if(ev.key=='Enter')this.blur()});
+$('qx').addEventListener('click',function(){QS='';$('q').value='';this.style.display='none';draw()});
 function addAsap(){var N=S.names||[],who=Object.keys(SEL.p).map(function(i){return N[+i]}),reg=Object.keys(SEL.r);
   var txt=who.map(nm).join(', ')+'\n'+reg.join(' ')+' · '+SEL.t+' · '+{1:'Fair',2:'Standard',3:'Excellent'}[SEL.g];
-  var go=function(yes){if(!yes)return;BUSY=1;draw();
-    call({a:'cmd',k:'asap',w:who.join('|'),r:reg.join(' '),t:SEL.t,g:SEL.g}).then(function(j){waitRes(j.id)}).catch(function(x){BUSY=0;draw();toast('✗ '+x.message)})};
-  if(tg&&tg.showConfirm)tg.showConfirm('Добавить в ASAP?\n'+txt,go);else go(confirm('Добавить в ASAP?\n'+txt))}
-function waitRes(id,n){n=n||0;if(n>40){BUSY=0;draw();toast('Бот пока не ответил. Проверь, включён ли ПК, результат придёт в чат.');return}
-  setTimeout(function(){call({a:'res',id:id}).then(function(j){if(!j.res)return waitRes(id,n+1);BUSY=0;SEL.p={};haptic('heavy');toast(j.res.text,6000);load()}).catch(function(){waitRes(id,n+1)})},3000)}
+  ask('Добавить в ASAP?\n'+txt,function(yes){if(!yes)return;BUSY=1;draw();
+    cmd({k:'asap',w:who.join('|'),r:reg.join(' '),t:SEL.t,g:SEL.g},function(r){BUSY=0;if(!r){draw();toast('Бот пока не ответил. Проверь, включён ли ПК, результат придёт в чат.');return}
+      if(r.ok)SEL.p={};haptic('heavy');toast(r.text,6000);FREE&&(FREE.t=0);load()})})}
+// новая версия страницы на GitHub — открыть её (один раз за запуск)
+function checkBuild(){fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  var m=new RegExp("var BU"+"ILD='([^']+)'").exec(t);if(!m||m[1]==BUILD)return;
+  try{if(sessionStorage.getItem('cc_rl')==m[1])return;sessionStorage.setItem('cc_rl',m[1])}catch(x){return}
+  location.replace(location.pathname+'?s='+encodeURIComponent(SID)+'&v='+encodeURIComponent(m[1])+location.hash)}).catch(function(){})}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){LIGHT=isLight();applyCfg()})}catch(x){}
 applyCfg();if(tg&&tg.onEvent)tg.onEvent('themeChanged',function(){LIGHT=isLight();applyCfg()});
-$('sheet').addEventListener('click',function(ev){if(ev.target.id=='sheet')$('sheet').style.display='none'});
-load();setInterval(tick,1000);setInterval(function(){if(!BUSY)load()},20000);
+$('sheet').addEventListener('click',function(ev){if(ev.target.id=='sheet')sheet(false)});
+function start(){tabs();load();if(TAB=='a')loadFree();setTimeout(checkBuild,2500)}
+if(SID){if(Q.get('s'))setSid(SID);start()}
+else{try{tg.CloudStorage.getItem('s',function(err,v){if(v)setSid(v);start()})}catch(x){start()}}
+setInterval(tick,1000);setInterval(function(){if(!BUSY)load()},20000);
 </script>
 </body>
 </html>
